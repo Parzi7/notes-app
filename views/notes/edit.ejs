@@ -1,0 +1,19 @@
+<h1>Редагування нотатки</h1>
+
+<form action="/notes/<%= note._id %>" method="POST">
+  <div>
+    <input type="text" name="title" value="<%= note.title %>" required />
+  </div>
+
+  <br />
+
+  <div>
+    <textarea name="content" required><%= note.content %></textarea>
+  </div>
+
+  <br />
+
+  <button type="submit">Оновити</button>
+</form>
+
+<p><a href="/notes">Назад</a></p>

@@ -1,0 +1,23 @@
+<h1>Мої нотатки</h1>
+
+<p>
+  <a href="/notes/new">Створити нотатку</a> |
+  <a href="/logout">Вийти</a>
+</p>
+
+<% if (notes.length === 0) { %>
+  <p>У тебе ще немає нотаток.</p>
+<% } %>
+
+<% notes.forEach(note => { %>
+  <div style="border:1px solid #ccc; padding:10px; margin:10px 0;">
+    <h3><%= note.title %></h3>
+    <p><%= note.content %></p>
+
+    <a href="/notes/<%= note._id %>/edit">Редагувати</a>
+
+    <form action="/notes/<%= note._id %>/delete" method="POST" style="display:inline;">
+      <button type="submit">Видалити</button>
+    </form>
+  </div>
+<% }) %>
