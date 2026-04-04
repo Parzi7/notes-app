@@ -5,14 +5,59 @@
   <a href="/logout">Вийти</a>
 </p>
 
+<form method="GET" action="/notes" style="margin-bottom: 20px;">
+  <input
+    type="text"
+    name="search"
+    placeholder="Пошук..."
+    value="<%= filters.search %>"
+  >
+
+  <select name="period">
+    <option value="all" <%= filters.period === 'all' ? 'selected' : '' %>>all</option>
+    <option value="7d" <%= filters.period === '7d' ? 'selected' : '' %>>7d</option>
+    <option value="30d" <%= filters.period === '30d' ? 'selected' : '' %>>30d</option>
+  </select>
+
+  <select name="sort">
+    <option value="newest" <%= filters.sort === 'newest' ? 'selected' : '' %>>newest</option>
+    <option value="oldest" <%= filters.sort === 'oldest' ? 'selected' : '' %>>oldest</option>
+  </select>
+
+  <select name="limit">
+    <option value="5" <%= filters.limit === 5 ? 'selected' : '' %>>5</option>
+    <option value="10" <%= filters.limit === 10 ? 'selected' : '' %>>10</option>
+    <option value="20" <%= filters.limit === 20 ? 'selected' : '' %>>20</option>
+    <option value="50" <%= filters.limit === 50 ? 'selected' : '' %>>50</option>
+  </select>
+
+  <button type="submit">Apply</button>
+  <a href="/notes">Reset</a>
+
+  <a href="/notes/export.csv?<%= new URLSearchParams({
+    search: filters.search,
+    period: filters.period,
+    sort: filters.sort
+  }).toString() %>">
+    Export CSV
+  </a>
+</form>
+
+<hr>
+
 <% if (notes.length === 0) { %>
-  <p>У тебе ще немає нотаток.</p>
+  <p>Нотаток не знайдено</p>
 <% } %>
 
 <% notes.forEach(note => { %>
-  <div style="border:1px solid #ccc; padding:10px; margin:10px 0;">
+  <div style="border:1px solid #ccc; padding:12px; margin-bottom:12px;">
     <h3><%= note.title %></h3>
     <p><%= note.content %></p>
+    <small>
+      <%= new Date(note.createdAt).toLocaleString('uk-UA') %>
+    </small>
+
+    <br><br>
 
     <a href="/notes/<%= note._id %>/edit">Редагувати</a>
 
@@ -21,3 +66,33 @@
     </form>
   </div>
 <% }) %>
+
+<hr>
+
+<div>
+  <p>Page <%= pagination.page %> of <%= pagination.totalPages %></p>
+
+  <% if (pagination.hasPrev) { %>
+    <a href="/notes?<%= new URLSearchParams({
+      search: filters.search,
+      period: filters.period,
+      sort: filters.sort,
+      limit: String(filters.limit),
+      page: String(pagination.page - 1)
+    }).toString() %>">
+      Prev
+    </a>
+  <% } %>
+
+  <% if (pagination.hasNext) { %>
+    <a href="/notes?<%= new URLSearchParams({
+      search: filters.search,
+      period: filters.period,
+      sort: filters.sort,
+      limit: String(filters.limit),
+      page: String(pagination.page + 1)
+    }).toString() %>">
+      Next
+    </a>
+  <% } %>
+</div>
